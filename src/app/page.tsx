@@ -11,7 +11,8 @@ export const metadata = {
     "A curated directory of India's finest bridal tailors and makeup artists. Browse portfolios, compare pricing and book a fitting or trial near you.",
 };
 
-// Social-proof figures, woven into the hero rather than a separate strip.
+// Social-proof figures — now their own band beneath the hero rather than
+// competing with the hero's primary search action.
 const TRUST = [
   "250+ experts",
   `${CITIES.length} cities`,
@@ -103,163 +104,184 @@ export default async function HomePage() {
               fitting or trial near you.
             </p>
 
-            <div
-              className="rise mt-9 flex flex-wrap items-center gap-3"
-              style={{ animationDelay: "320ms" }}
-            >
-              <Link href="/tailors" className="btn btn-primary">
-                Browse Tailors
-              </Link>
-              <Link href="/makeup-artists" className="btn btn-ghost">
-                Browse Makeup Artists
-              </Link>
+            {/* Search promoted into the hero as the primary action */}
+            <div className="rise mt-9" style={{ animationDelay: "320ms" }}>
+              <HeroSearch />
             </div>
 
-            {/* Inline trust line — replaces the old duplicate stats strip */}
-            <ul
-              className="rise mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft"
+            <p
+              className="rise mt-5 text-[0.78rem] text-ink-soft"
               style={{ animationDelay: "400ms" }}
             >
-              {TRUST.map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="text-marigold">✦</span>
-                  {t}
-                </li>
-              ))}
-            </ul>
+              <Link href="/tailors" className="link-underline text-ink">
+                Or browse all tailors
+              </Link>{" "}
+              <span className="text-marigold">→</span>
+            </p>
           </div>
 
           <div className="rise relative" style={{ animationDelay: "320ms" }}>
-            <div className="relative mx-auto aspect-[4/5] max-w-[340px] overflow-hidden rounded-card shadow-lift md:aspect-[3/4]">
+            <div className="relative mx-auto aspect-[4/5] max-w-[340px] overflow-hidden rounded-t-full rounded-b-none shadow-lift md:aspect-[3/4]">
               <Image
-                src="https://images.unsplash.com/photo-1645862755924-9f4e7f200b83?q=75&w=760&auto=format&fit=crop"
-                alt="Indian bride in a red and gold lehenga"
+                src="https://images.unsplash.com/photo-1769500804057-ca1391bf4617?q=75&w=760&auto=format&fit=crop"
+                alt="Indian bride in a traditional red and gold silk saree"
                 fill
                 preload
                 sizes="(max-width: 768px) 90vw, 340px"
                 className="object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-marigold/40 bg-emerald px-7 py-5 text-ivory shadow-lift sm:block">
-              <p className="font-display text-3xl text-marigold-soft">250+</p>
+            <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-marigold/40 bg-emerald px-5 py-3.5 text-ivory shadow-lift sm:block">
+              <p className="font-display text-2xl text-marigold-soft">250+</p>
               <p className="mt-1 text-[0.6rem] uppercase tracking-[0.24em] text-ivory/65">
                 Trusted experts
               </p>
             </div>
-            <div className="absolute -right-3 top-6 hidden rounded-2xl border border-brass bg-cream px-5 py-3 shadow-card sm:block">
-              <p className="font-display text-2xl text-ink">★ 4.9</p>
-              <p className="mt-0.5 text-[0.58rem] uppercase tracking-[0.2em] text-ink-soft">
-                Bride-rated
-              </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Trust strip ---------- */}
+      <section className="mt-16 border-y border-brass/60 bg-ivory-deep md:mt-20">
+        <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-5 text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft md:px-8">
+          {TRUST.map((t) => (
+            <li key={t} className="flex items-center gap-2">
+              <span className="text-marigold">✦</span>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Featured showcase (lead conversion section) ---------- */}
+      <section className="mx-auto max-w-7xl px-5 pt-20 md:px-8">
+        <SectionHeading
+          eyebrow="Hand-picked this season"
+          title="This season's most-booked"
+        />
+        <FeaturedRow category="TAILOR" vendors={featuredTailors.slice(0, 3)} />
+        <FeaturedRow
+          category="MAKEUP_ARTIST"
+          vendors={featuredArtists.slice(0, 3)}
+        />
+      </section>
+
+      {/* ---------- Browse by craft (both category chip grids) ---------- */}
+      <section className="mt-20 bg-ivory-deep py-24">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHeading eyebrow="Browse by craft" title="Find your specialty" />
+          <div className="mt-14">
+            <span className="eyebrow gold-rule">Tailoring</span>
+            <CategoryChips category="TAILOR" />
+          </div>
+          <div className="mt-14">
+            <span className="eyebrow gold-rule">Makeup &amp; styling</span>
+            <CategoryChips category="MAKEUP_ARTIST" />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Trust rail: How it works + Why Bridalwali ---------- */}
+      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          {/* How it works — vertical timeline */}
+          <div>
+            <span className="eyebrow gold-rule">Booked in three steps</span>
+            <h2 className="display-tight mt-6 font-display text-3xl text-ink md:text-4xl">
+              How Bridalwali works
+            </h2>
+            <ol className="mt-10 space-y-7">
+              {STEPS.map((step, i) => (
+                <li
+                  key={step.n}
+                  className="rise flex gap-5"
+                  style={{ animationDelay: `${i * 80}ms` }}
+                >
+                  <span className="font-display text-3xl leading-none text-marigold">
+                    {step.n}
+                  </span>
+                  <div className="border-l border-brass/60 pl-5">
+                    <h3 className="font-display text-xl text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                      {step.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Why Bridalwali — stacked value cards */}
+          <div>
+            <span className="eyebrow gold-rule">Why brides choose us</span>
+            <h2 className="display-tight mt-6 font-display text-3xl text-ink md:text-4xl">
+              Trusted, transparent, direct
+            </h2>
+            <div className="mt-10 space-y-4">
+              {VALUES.map((v, i) => (
+                <div
+                  key={v.title}
+                  className="rise flex items-start gap-4 rounded-2xl border border-brass/70 bg-cream px-6 py-5"
+                  style={{ animationDelay: `${i * 80}ms` }}
+                >
+                  <span className="mt-0.5 text-lg leading-none text-marigold">
+                    ✦
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg text-ink">{v.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                      {v.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-
-        {/* Floating search bar */}
-        <div className="relative z-10 mx-auto -mt-2 max-w-5xl px-5 pt-10 md:px-8 md:pt-14">
-          <HeroSearch />
-        </div>
       </section>
 
-      {/* ---------- How it works ---------- */}
-      <section className="mx-auto max-w-7xl px-5 pt-20 md:px-8">
-        <SectionHeading
-          eyebrow="Booked in three steps"
-          title="How Bridalwali works"
-        />
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li
-              key={step.n}
-              className="rise rounded-2xl border border-brass/70 bg-cream px-7 py-9"
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              <span className="font-display text-3xl text-marigold">
-                {step.n}
-              </span>
-              <h3 className="mt-4 font-display text-xl text-ink">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {step.text}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ---------- Tailors block ---------- */}
-      <VendorBlock
-        category="TAILOR"
-        eyebrow="Browse tailors by craft"
-        title="Every stitch, a specialty"
-        featuredEyebrow="Hand-picked this season"
-        featuredTitle="Featured couturiers"
-        viewAllLabel="View all tailors"
-        vendors={featuredTailors}
-      />
-
-      {/* ---------- Makeup block (alternating background) ---------- */}
-      <VendorBlock
-        category="MAKEUP_ARTIST"
-        eyebrow="Browse makeup by service"
-        title="Glow, styled to perfection"
-        featuredEyebrow="Glam you can trust"
-        featuredTitle="Featured makeup artists"
-        viewAllLabel="View all makeup artists"
-        vendors={featuredArtists}
-        dark
-      />
-
-      {/* ---------- Why Bridalwali ---------- */}
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
-        <SectionHeading
-          eyebrow="Why brides choose us"
-          title="Trusted, transparent, direct"
-        />
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {VALUES.map((v, i) => (
-            <div
-              key={v.title}
-              className="rise rounded-2xl border border-brass/70 bg-cream px-7 py-9 text-center"
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              <div className="ornament mb-5">
-                <span>✦</span>
-              </div>
-              <h3 className="font-display text-xl text-ink">{v.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {v.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------- Testimonials ---------- */}
+      {/* ---------- Testimonials (featured + supporting) ---------- */}
       <section className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
           eyebrow="Loved by real brides"
           title="Their day, their words"
         />
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <figure
-              key={t.name}
-              className="rise flex flex-col rounded-card border border-brass/60 bg-ivory-deep px-7 py-9"
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              <span className="font-display text-3xl leading-none text-marigold">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <figure className="rise flex flex-col justify-between rounded-card bg-emerald px-8 py-10 text-ivory md:px-10 md:py-12">
+            <div>
+              <span className="font-display text-5xl leading-none text-marigold">
                 “
               </span>
-              <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-ink">
-                {t.quote}
+              <blockquote className="mt-4 font-display text-2xl leading-snug md:text-[1.7rem]">
+                {TESTIMONIALS[0].quote}
               </blockquote>
-              <figcaption className="mt-6 text-[0.7rem] uppercase tracking-[0.24em] text-ink-soft">
-                {t.name} · {t.city}
-              </figcaption>
-            </figure>
-          ))}
+            </div>
+            <figcaption className="mt-8 text-[0.7rem] uppercase tracking-[0.24em] text-ivory/65">
+              {TESTIMONIALS[0].name} · {TESTIMONIALS[0].city}
+            </figcaption>
+          </figure>
+
+          <div className="grid gap-6">
+            {TESTIMONIALS.slice(1).map((t, i) => (
+              <figure
+                key={t.name}
+                className="rise flex flex-col rounded-card border border-brass/60 bg-ivory-deep px-7 py-7"
+                style={{ animationDelay: `${(i + 1) * 80}ms` }}
+              >
+                <span className="font-display text-3xl leading-none text-marigold">
+                  “
+                </span>
+                <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-ink">
+                  {t.quote}
+                </blockquote>
+                <figcaption className="mt-5 text-[0.7rem] uppercase tracking-[0.24em] text-ink-soft">
+                  {t.name} · {t.city}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -290,6 +312,22 @@ export default async function HomePage() {
                 Browse Makeup Artists
               </Link>
             </div>
+
+            {/* City quick-links — geo-targeted entry into the directory */}
+            <p className="mt-12 text-[0.62rem] uppercase tracking-[0.28em] text-ivory/55">
+              Browse by city
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              {CITIES.map((city) => (
+                <Link
+                  key={city}
+                  href={`/tailors?city=${encodeURIComponent(city)}`}
+                  className="rounded-full border border-ivory/25 px-4 py-1.5 text-[0.66rem] uppercase tracking-[0.16em] text-ivory/80 transition-colors hover:border-marigold hover:text-marigold-soft"
+                >
+                  {city}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -311,12 +349,46 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
   );
 }
 
-// Category chips — compact, so they read differently from the tall vendor cards
-// that follow them in the same block.
+// One category's featured row: a small label + "view all" link, then up to
+// three vendor cards. Used twice (tailors, artists) inside the showcase so a
+// bride sees real talent from both crafts immediately.
+function FeaturedRow({
+  category,
+  vendors,
+}: {
+  category: "TAILOR" | "MAKEUP_ARTIST";
+  vendors: Awaited<ReturnType<typeof getFeaturedVendors>>;
+}) {
+  if (vendors.length === 0) return null;
+  const config = VENDOR_CATEGORIES[category];
+  return (
+    <div className="mt-16">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span className="eyebrow gold-rule">{config.label}</span>
+          <h3 className="display-tight mt-4 font-display text-2xl text-ink md:text-3xl">
+            Featured {config.nounPlural}
+          </h3>
+        </div>
+        <Link href={`/${config.slug}`} className="btn btn-ghost">
+          View all {config.label.toLowerCase()}
+        </Link>
+      </div>
+
+      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {vendors.map((vendor, i) => (
+          <VendorCard key={vendor.id} vendor={vendor} index={i} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Category chips — compact, so they read differently from the tall vendor cards.
 function CategoryChips({ category }: { category: "TAILOR" | "MAKEUP_ARTIST" }) {
   const config = VENDOR_CATEGORIES[category];
   return (
-    <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {config.specialties.map((s, i) => (
         <Link
           key={s}
@@ -336,59 +408,5 @@ function CategoryChips({ category }: { category: "TAILOR" | "MAKEUP_ARTIST" }) {
         </Link>
       ))}
     </div>
-  );
-}
-
-// A full category block: heading + compact category chips + featured vendor grid.
-// `dark` swaps to the ivory-deep band so the tailor and makeup blocks alternate.
-function VendorBlock({
-  category,
-  eyebrow,
-  title,
-  featuredEyebrow,
-  featuredTitle,
-  viewAllLabel,
-  vendors,
-  dark = false,
-}: {
-  category: "TAILOR" | "MAKEUP_ARTIST";
-  eyebrow: string;
-  title: string;
-  featuredEyebrow: string;
-  featuredTitle: string;
-  viewAllLabel: string;
-  vendors: Awaited<ReturnType<typeof getFeaturedVendors>>;
-  dark?: boolean;
-}) {
-  const href = `/${VENDOR_CATEGORIES[category].slug}`;
-  return (
-    <section className={dark ? "mt-20 bg-ivory-deep py-24" : "py-20"}>
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHeading eyebrow={eyebrow} title={title} />
-        <CategoryChips category={category} />
-
-        {vendors.length > 0 && (
-          <>
-            <div className="mt-20 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <span className="eyebrow">{featuredEyebrow}</span>
-                <h3 className="display-tight mt-4 font-display text-3xl text-ink md:text-4xl">
-                  {featuredTitle}
-                </h3>
-              </div>
-              <Link href={href} className="btn btn-ghost">
-                {viewAllLabel}
-              </Link>
-            </div>
-
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {vendors.map((vendor, i) => (
-                <VendorCard key={vendor.id} vendor={vendor} index={i} />
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </section>
   );
 }

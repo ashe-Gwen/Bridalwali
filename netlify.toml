@@ -1,0 +1,9 @@
+[build]
+  # prisma generate rebuilds the client into src/generated/prisma (gitignored, so it
+  # must be regenerated on every build); migrate deploy applies migrations using
+  # DIRECT_URL at build time, then Next builds.
+  command = "npx prisma generate && npx prisma migrate deploy && npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

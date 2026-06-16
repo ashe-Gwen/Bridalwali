@@ -1,26 +1,296 @@
 @import "tailwindcss";
 
+/* ----------------------------------------------------------------------------
+   Bridalwali — festive Indian-bridal theme
+   Warm cream canvas · deep plum/purple surfaces · real gold accent
+   Celebratory, regal, couture — DM Sans throughout
+
+   The token *names* (emerald / marigold / brass) are retained so the whole
+   component tree pivots palette from this one file. Their *values* now read as
+   a warm festive scale:
+     emerald  → deep plum / purple (dark surfaces, CTAs, footer)
+     marigold → real gold (the active accent — rules, hovers, gilding)
+     brass    → soft gold hairline borders
+---------------------------------------------------------------------------- */
+
+@theme {
+  --color-ivory: #faf3e6;
+  --color-ivory-deep: #f2e6d2;
+  --color-cream: #fffaef;
+  --color-ink: #241430;
+  --color-ink-soft: #6a5a78;
+  --color-emerald: #4a1d52;
+  --color-emerald-deep: #321138;
+  --color-marigold: #c8a02c;
+  --color-marigold-soft: #dcb24f;
+  --color-blush: #e3d4ec;
+  --color-brass: #e3cf9e;
+  --color-brass-light: #d3b87f;
+  --color-brass-pale: #f0e3c5;
+
+  --font-display: var(--font-dm-sans), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* CasaDecor-style soft, rounded chrome */
+  --radius-card: 1.75rem;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 18px 50px -28px rgba(50, 17, 56, 0.22);
+  --shadow-lift: 0 40px 80px -36px rgba(50, 17, 56, 0.32);
+  --shadow-card: 0 22px 60px -34px rgba(50, 17, 56, 0.28);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-ivory);
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  /* Festive: warm cream canvas with a faint gilded warmth at the top */
+  background-image: radial-gradient(
+    115% 70% at 50% -10%,
+    rgba(200, 160, 44, 0.1) 0%,
+    rgba(200, 160, 44, 0) 55%
+  );
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-emerald);
+  color: var(--color-marigold-soft);
+}
+
+/* Decorative utilities ----------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+/* Tight tracking for oversized editorial display headings */
+.display-tight {
+  letter-spacing: -0.02em;
+}
+
+.hairline {
+  height: 1px;
+  background: var(--color-brass);
+}
+
+/* Hero eyebrow flanked by real gilded rules */
+.gold-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.gold-rule::before,
+.gold-rule::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-marigold) 0%,
+    var(--color-marigold-soft) 100%
+  );
+}
+.gold-rule::before {
+  transform: scaleX(-1);
+}
+
+/* Gilded text accent — for small gold labels / numerals */
+.gilt {
+  color: var(--color-marigold);
+}
+
+/* Centered ornament divider: hairline · gold lozenge · hairline */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  color: var(--color-marigold);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: clamp(2.5rem, 18vw, 9rem);
+  background: linear-gradient(
+    90deg,
+    rgba(200, 160, 44, 0) 0%,
+    var(--color-brass-light) 100%
+  );
+}
+.ornament::after {
+  transform: scaleX(-1);
+}
+.ornament span {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.link-underline {
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* Components: pill buttons, soft cards, pill chips, rounded fields ----------- */
+
+/* Pill buttons — the CasaDecor "modern furnishing" CTA language */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--radius-pill);
+  padding: 0.95rem 1.9rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+/* Plum primary */
+.btn-primary {
+  background: var(--color-emerald);
+  color: var(--color-cream);
+}
+.btn-primary:hover {
+  background: var(--color-emerald-deep);
+}
+/* Gold accent (sits on dark surfaces) */
+.btn-gold {
+  background: var(--color-marigold);
+  color: var(--color-emerald-deep);
+}
+.btn-gold:hover {
+  background: var(--color-marigold-soft);
+}
+/* Outline / ghost on the cream canvas */
+.btn-ghost {
+  border-color: var(--color-brass-light);
+  color: var(--color-ink);
+  background: transparent;
+}
+.btn-ghost:hover {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+/* Outline on dark surfaces */
+.btn-light {
+  border-color: rgba(250, 243, 230, 0.4);
+  color: var(--color-ivory);
+  background: transparent;
+}
+.btn-light:hover {
+  border-color: var(--color-marigold);
+  color: var(--color-marigold-soft);
+}
+
+/* Soft rounded surface card */
+.surface-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-brass);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-card);
+}
+
+/* Pill chip used by filters / tabs */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-brass);
+  padding: 0.6rem 1.15rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  background: transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+  cursor: pointer;
+}
+.pill:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+.pill-active {
+  border-color: var(--color-emerald);
+  background: var(--color-emerald);
+  color: var(--color-cream);
+}
+.pill-active:hover {
+  color: var(--color-cream);
+}
+
+/* Load + reveal animations ------------------------------------------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.fade {
+  animation: fade 1.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fade {
+    animation: none;
+  }
 }

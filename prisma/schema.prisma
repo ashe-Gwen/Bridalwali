@@ -1,0 +1,71 @@
+// Bridalwali — bridal tailor directory + booking
+// learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Connection URL lives in prisma.config.ts (Prisma 7 no longer accepts `url` here).
+}
+
+enum VendorCategory {
+  TAILOR
+  MAKEUP_ARTIST
+}
+
+model Vendor {
+  id              String         @id @default(cuid())
+  // Directory category — a tailor/couturier or a bridal makeup artist.
+  category        VendorCategory
+  name            String
+  slug            String         @unique
+  city            String
+  area            String
+  bio             String
+  // Comma-separated specialties (SQLite has no array type), e.g. "Bridal Lehenga,Gown,Blouse"
+  specialties     String
+  priceRangeMin   Int
+  priceRangeMax   Int
+  yearsExperience Int
+  phone           String
+  whatsapp        String?
+  coverImage      String
+  // JSON-encoded array of portfolio image URLs
+  portfolioImages String
+  rating          Float          @default(0)
+  reviewCount     Int            @default(0)
+  isFeatured      Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+
+  bookings Booking[]
+
+  @@index([category])
+}
+
+enum BookingStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  CLOSED
+}
+
+model Booking {
+  id           String        @id @default(cuid())
+  vendor       Vendor        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  vendorId     String
+  customerName String
+  phone        String
+  email        String?
+  city         String
+  eventDate    DateTime?
+  serviceType  String
+  message      String?
+  status       BookingStatus @default(NEW)
+  createdAt    DateTime      @default(now())
+
+  @@index([vendorId])
+  @@index([status])
+}
