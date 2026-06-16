@@ -53,3 +53,4 @@ service types are static constants in `src/lib/constants.ts`.
 
 Tailor self-registration, online payments, availability calendars, customer
 reviews, geolocation + maps, and email/WhatsApp notifications.
+# Bridalwali
